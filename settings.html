@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings - GitHub Analytics Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="settings-shell">
+  <div class="page-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Settings</p>
+        <h1>App Settings</h1>
+      </div>
+      <div class="header-actions">
+        <a class="toggle-btn" href="index.html">Home</a>
+        <a class="toggle-btn" href="dashboard.html">Dashboard</a>
+      </div>
+    </header>
+
+    <main class="app-main settings-grid">
+      <section class="glass-card settings-tree">
+        <h3>⚙️ Settings</h3>
+        <ul id="settingsTree" class="settings-tree-list">
+          <li class="settings-tree-item active" data-section="appearance">Appearance</li>
+          <li class="settings-tree-item" data-section="profile">Profile</li>
+          <li class="settings-tree-item" data-section="notifications">Notifications</li>
+          <li class="settings-tree-item" data-section="dashboardPreferences">Dashboard Preferences</li>
+          <li class="settings-tree-item" data-section="accessibility">Accessibility</li>
+          <li class="settings-tree-item" data-section="privacySecurity">Privacy &amp; Security</li>
+          <li class="settings-tree-item" data-section="exportSettings">Export Settings</li>
+          <li class="settings-tree-item" data-section="language">Language</li>
+          <li class="settings-tree-item" data-section="experimentalFeatures">Experimental Features</li>
+          <li class="settings-tree-item" data-section="analytics">Analytics</li>
+          <li class="settings-tree-item" data-section="about">About</li>
+        </ul>
+      </section>
+
+      <section class="glass-card settings-section active" data-section="appearance">
+        <h3>Appearance</h3>
+        <div class="settings-group">
+          <label><input type="radio" name="appearanceTheme" value="light"> Light mode</label>
+          <label><input type="radio" name="appearanceTheme" value="dark"> Dark mode</label>
+          <label><input type="radio" name="appearanceTheme" value="blue"> Blue theme</label>
+          <label><input type="radio" name="appearanceTheme" value="purple"> Purple theme</label>
+          <label><input type="radio" name="appearanceTheme" value="system"> System theme (auto detect)</label>
+        </div>
+        <label class="checkbox-label">Persist theme across sessions
+          <input id="persistTheme" type="checkbox">
+        </label>
+        <p class="muted">When enabled, the selected theme will be stored in localStorage.</p>
+      </section>
+
+      <section class="glass-card settings-section" data-section="profile">
+        <h3>Profile</h3>
+        <div class="profile-settings-card">
+          <div class="profile-avatar-preview">
+            <img id="settingsProfilePreview" src="" alt="Profile preview">
+          </div>
+          <button id="settingsUploadBtn" class="nav-btn upload-icon" type="button" aria-label="Upload image">📤</button>
+          <input id="settingsProfileImageInput" type="file" accept="image/*" hidden>
+          <div class="avatar-url-row">
+            <input id="settingsProfileAvatarUrl" type="url" placeholder="Paste image URL (e.g. ${user.avatar_url})">
+            <button id="applyAvatarUrlBtn" class="nav-btn" type="button">Apply</button>
+          </div>
+        </div>
+        <form id="settingsProfileForm" class="profile-form">
+          <label>Name<input id="settingsProfileName" type="text" placeholder="Name"></label>
+          <label>Email<input id="settingsProfileEmail" type="email" placeholder="Email"></label>
+          <label>Bio<textarea id="settingsProfileBio" placeholder="Bio"></textarea></label>
+          <button class="save-btn" type="submit">Save profile</button>
+        </form>
+        <p class="muted">Store your profile card information locally for quick access.</p>
+      </section>
+
+      <section class="glass-card settings-section" data-section="notifications">
+        <h3>Notifications</h3>
+        <label class="checkbox-label"><input id="notifyAnalysis" type="checkbox"> Notify when profile analysis completes</label>
+        <label class="checkbox-label"><input id="notifyDownload" type="checkbox"> Notify when PDF is downloaded</label>
+        <label class="checkbox-label"><input id="notifyBrowser" type="checkbox"> Enable browser notifications</label>
+        <p class="muted">Control notifications for the analyzer and exported portfolio.</p>
+      </section>
+
+      <section class="glass-card settings-section" data-section="dashboardPreferences">
+        <h3>Dashboard Preferences</h3>
+        <div class="settings-group">
+          <label><input id="compactDashboardCards" type="checkbox"> Show compact dashboard cards</label>
+          <label><input id="enableRepoAnalyticsSummary" type="checkbox"> Enable repository analytics summary</label>
+          <label><input id="showContributionHeatmap" type="checkbox"> Show contribution heatmap</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="accessibility">
+        <h3>Accessibility</h3>
+        <div class="settings-group">
+          <label><input type="checkbox"> Increase text contrast</label>
+          <label><input type="checkbox"> Reduce motion</label>
+          <label><input type="checkbox"> Keyboard-friendly navigation</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="privacySecurity">
+        <h3>Privacy &amp; Security</h3>
+        <div class="settings-group">
+          <label><input type="checkbox"> Remember last searched profile</label>
+          <label><input type="checkbox"> Clear data on exit</label>
+          <label><input type="checkbox"> Block external analytics</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="exportSettings">
+        <h3>Export Settings</h3>
+        <div class="settings-group">
+          <label><input type="checkbox"> Include charts in PDF</label>
+          <label><input type="checkbox"> Include profile bio</label>
+          <label><input type="checkbox"> Include achievements and stats</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="language">
+        <h3>Language</h3>
+        <div class="settings-group">
+          <label><input type="radio" name="language" value="en"> English</label>
+          <label><input type="radio" name="language" value="es"> Spanish</label>
+          <label><input type="radio" name="language" value="fr"> French</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="experimentalFeatures">
+        <h3>Experimental Features</h3>
+        <div class="settings-group">
+          <label><input type="checkbox"> Beta analytics view</label>
+          <label><input type="checkbox"> New profile card layout</label>
+          <label><input type="checkbox"> Preview feature flags</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="analytics">
+        <h3>Analytics</h3>
+        <p class="muted">Enable or disable usage analytics and performance tracking for this dashboard.</p>
+        <div class="settings-group">
+          <label><input type="checkbox"> Share anonymous usage stats</label>
+          <label><input type="checkbox"> Enable performance metrics</label>
+        </div>
+      </section>
+
+      <section class="glass-card settings-section" data-section="about">
+        <h3>About</h3>
+<p>
+GitHub Profile Analyzer is an API-based web application that helps users explore GitHub profiles, analyze repository statistics, track developer activity, and generate recruiter-ready portfolio reports. The application integrates with the GitHub REST API and provides a responsive dashboard, profile customization, avatar management, and local data persistence using LocalStorage.
+</p>
+        
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const settingsTree = document.getElementById('settingsTree');
+    const settingsTreeItems = document.querySelectorAll('.settings-tree-item');
+    const settingsSections = document.querySelectorAll('.settings-section');
+    const themeRadios = document.querySelectorAll('input[name="appearanceTheme"]');
+    const persistCheckbox = document.getElementById('persistTheme');
+    const uploadBtn = document.getElementById('settingsUploadBtn');
+    const uploadInput = document.getElementById('settingsProfileImageInput');
+    const profilePreview = document.getElementById('settingsProfilePreview');
+    const avatarUrlInput = document.getElementById('settingsProfileAvatarUrl');
+    const applyAvatarBtn = document.getElementById('applyAvatarUrlBtn');
+    const profileForm = document.getElementById('settingsProfileForm');
+    const notifyAnalysis = document.getElementById('notifyAnalysis');
+    const notifyDownload = document.getElementById('notifyDownload');
+    const notifyBrowser = document.getElementById('notifyBrowser');
+    const compactDashboardCards = document.getElementById('compactDashboardCards');
+    const analyticsSummaryCheckbox = document.getElementById('enableRepoAnalyticsSummary');
+    const showHeatmapCheckbox = document.getElementById('showContributionHeatmap');
+
+    const themeStorageKey = 'github-analyzer-theme';
+    const themePersistKey = 'github-analyzer-theme-persist';
+    const profileStorageKey = 'userProfile';
+    const notificationStorageKey = 'github-analyzer-notifications';
+    const dashboardPreferencesKey = 'github-analyzer-dashboard-preferences';
+
+    const themeStyles = {
+      dark: {
+        bg: '#0b1120',
+        surface: 'rgba(15, 23, 42, 0.72)',
+        accent: '#60a5fa',
+        accentStrong: '#38bdf8',
+        text: '#e2e8f0',
+        textMuted: '#94a3b8',
+        border: 'rgba(148, 163, 184, 0.18)',
+        shadow: '0 30px 80px rgba(5, 15, 40, 0.35)'
+      },
+      light: {
+        bg: '#eef2ff',
+        surface: 'rgba(255, 255, 255, 0.84)',
+        accent: '#2563eb',
+        accentStrong: '#3b82f6',
+        text: '#0f172a',
+        textMuted: '#475569',
+        border: 'rgba(15, 23, 42, 0.1)',
+        shadow: '0 30px 80px rgba(15, 23, 42, 0.14)'
+      },
+      blue: {
+        bg: '#0a1f3e',
+        surface: 'rgba(12, 30, 58, 0.85)',
+        accent: '#60a5fa',
+        accentStrong: '#38bdf8',
+        text: '#e6f0ff',
+        textMuted: '#9ec0f8',
+        border: 'rgba(96, 165, 250, 0.16)',
+        shadow: '0 30px 80px rgba(10, 30, 60, 0.32)'
+      },
+      purple: {
+        bg: '#1b1037',
+        surface: 'rgba(26, 15, 45, 0.88)',
+        accent: '#c084fc',
+        accentStrong: '#8b5cf6',
+        text: '#f4ebff',
+        textMuted: '#d4c3f2',
+        border: 'rgba(192, 132, 252, 0.18)',
+        shadow: '0 30px 80px rgba(64, 34, 105, 0.28)'
+      }
+    };
+
+    function applyThemeStyles(themeName) {
+      const theme = themeStyles[themeName] || themeStyles.dark;
+      document.documentElement.style.setProperty('--bg', theme.bg);
+      document.documentElement.style.setProperty('--surface', theme.surface);
+      document.documentElement.style.setProperty('--accent', theme.accent);
+      document.documentElement.style.setProperty('--accent-strong', theme.accentStrong);
+      document.documentElement.style.setProperty('--text', theme.text);
+      document.documentElement.style.setProperty('--text-muted', theme.textMuted);
+      document.documentElement.style.setProperty('--border', theme.border);
+      document.documentElement.style.setProperty('--shadow', theme.shadow);
+      if (themeName === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      document.documentElement.classList.add('theme-transition');
+      setTimeout(() => document.documentElement.classList.remove('theme-transition'), 420);
+    }
+
+    function applySystemTheme() {
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyThemeStyles(prefersLight ? 'light' : 'dark');
+    }
+
+    function setActiveSettingsSection(sectionId) {
+      settingsTreeItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.section === sectionId);
+      });
+      settingsSections.forEach(section => {
+        section.classList.toggle('active', section.dataset.section === sectionId);
+      });
+    }
+
+    function loadAppearanceSettings() {
+      const savedTheme = localStorage.getItem(themeStorageKey) || 'system';
+      themeRadios.forEach(radio => {
+        radio.checked = radio.value === savedTheme;
+      });
+      persistCheckbox.checked = localStorage.getItem(themePersistKey) === 'true';
+      if (savedTheme === 'system') {
+        applySystemTheme();
+      } else {
+        applyThemeStyles(savedTheme);
+      }
+    }
+
+    function loadProfileSettings() {
+      const storedProfile = JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
+      document.getElementById('settingsProfileName').value = storedProfile.name || '';
+      document.getElementById('settingsProfileEmail').value = storedProfile.email || '';
+      document.getElementById('settingsProfileBio').value = storedProfile.bio || '';
+      if (storedProfile.avatar) {
+        profilePreview.src = storedProfile.avatar;
+        if (avatarUrlInput) avatarUrlInput.value = storedProfile.avatar;
+      }
+    }
+
+    function loadNotificationSettings() {
+      const settings = JSON.parse(localStorage.getItem(notificationStorageKey) || '{}');
+      notifyAnalysis.checked = settings.analysis || false;
+      notifyDownload.checked = settings.download || false;
+      notifyBrowser.checked = settings.browser || false;
+    }
+
+    function loadDashboardPreferences() {
+      const prefs = JSON.parse(localStorage.getItem(dashboardPreferencesKey) || '{}');
+      compactDashboardCards.checked = prefs.compactCards || false;
+      analyticsSummaryCheckbox.checked = prefs.enableRepoAnalyticsSummary !== false;
+      showHeatmapCheckbox.checked = prefs.showHeatmap !== false;
+    }
+
+    function saveThemeSelection(themeName) {
+      if (persistCheckbox.checked) {
+        localStorage.setItem(themeStorageKey, themeName);
+        localStorage.setItem(themePersistKey, 'true');
+      } else {
+        localStorage.removeItem(themeStorageKey);
+        localStorage.setItem(themePersistKey, 'false');
+      }
+    }
+
+    function initSettingsPage() {
+      if (settingsTree) {
+        settingsTree.addEventListener('click', (event) => {
+          const item = event.target.closest('.settings-tree-item');
+          if (!item) return;
+          setActiveSettingsSection(item.dataset.section);
+        });
+      }
+
+      themeRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          if (radio.value === 'system') {
+            applySystemTheme();
+          } else {
+            applyThemeStyles(radio.value);
+          }
+          saveThemeSelection(radio.value);
+        });
+      });
+
+      persistCheckbox.addEventListener('change', () => {
+        const selected = document.querySelector('input[name="appearanceTheme"]:checked');
+        if (selected) {
+          saveThemeSelection(selected.value);
+        }
+      });
+
+      if (uploadBtn && uploadInput) {
+        uploadBtn.addEventListener('click', () => uploadInput.click());
+      }
+
+      if (uploadInput) {
+        uploadInput.addEventListener('change', (event) => {
+          const file = event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (profilePreview) profilePreview.src = reader.result;
+            const stored = JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
+            stored.avatar = reader.result;
+            localStorage.setItem(profileStorageKey, JSON.stringify(stored));
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (applyAvatarBtn && avatarUrlInput) {
+        applyAvatarBtn.addEventListener('click', () => {
+          const url = avatarUrlInput.value.trim();
+          if (!url) return;
+          if (profilePreview) profilePreview.src = url;
+          const stored = JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
+          stored.avatar = url;
+          localStorage.setItem(profileStorageKey, JSON.stringify(stored));
+          alert('Avatar URL applied and saved locally');
+        });
+      }
+
+      if (profileForm) {
+        profileForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const saved = JSON.parse(localStorage.getItem(profileStorageKey) || '{}');
+          saved.name = document.getElementById('settingsProfileName').value.trim();
+          saved.email = document.getElementById('settingsProfileEmail').value.trim();
+          saved.bio = document.getElementById('settingsProfileBio').value.trim();
+          localStorage.setItem(profileStorageKey, JSON.stringify(saved));
+          alert('Profile settings saved locally');
+        });
+      }
+
+      [notifyAnalysis, notifyDownload, notifyBrowser].forEach(element => {
+        if (!element) return;
+        element.addEventListener('change', () => {
+          const settings = {
+            analysis: notifyAnalysis.checked,
+            download: notifyDownload.checked,
+            browser: notifyBrowser.checked,
+          };
+          localStorage.setItem(notificationStorageKey, JSON.stringify(settings));
+        });
+      });
+
+      [compactDashboardCards, analyticsSummaryCheckbox, showHeatmapCheckbox].forEach(element => {
+        if (!element) return;
+        element.addEventListener('change', () => {
+          const preferences = {
+            compactCards: compactDashboardCards.checked,
+            enableRepoAnalyticsSummary: analyticsSummaryCheckbox.checked,
+            showHeatmap: showHeatmapCheckbox.checked,
+          };
+          localStorage.setItem(dashboardPreferencesKey, JSON.stringify(preferences));
+        });
+      });
+
+      loadAppearanceSettings();
+      loadProfileSettings();
+      loadNotificationSettings();
+      loadDashboardPreferences();
+      setActiveSettingsSection('appearance');
+    }
+
+    document.addEventListener('DOMContentLoaded', initSettingsPage);
+  </script>
+  <script src="settings.js"></script>
+</body>
+</html>

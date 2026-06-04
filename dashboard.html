@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - GitHub Profile Analyzer</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-overlay"></div>
+
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">GitHub Dashboard</p>
+        <h1>GitHub Profile Analyzer</h1>
+      </div>
+      <div class="header-actions">
+        <form id="searchForm" class="inline-search" autocomplete="off">
+          <input id="username" name="username" type="text" placeholder="Search username e.g. torvalds" required>
+          <button class="search-btn" type="submit">Search</button>
+        </form>
+        <a class="toggle-btn" href="index.html">Home</a>
+        <a class="toggle-btn" href="settings.html">Settings</a>
+        <button id="themeToggle" class="toggle-btn" type="button">Light Mode</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <aside class="sidebar glass-card">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <h3>Analytics</h3>
+            <p class="muted">Overview & repositories</p>
+          </div>
+          <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle sidebar">☰</button>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-module="overview"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+          <button class="nav-item" data-module="dashboard"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></button>
+          <button class="nav-item" data-module="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+          <button class="nav-item" data-module="repositories"><span class="nav-icon">📁</span><span class="nav-label">Repositories</span></button>
+          <button class="nav-item" data-module="stars"><span class="nav-icon">⭐</span><span class="nav-label">Starred Repos</span></button>
+          <button class="nav-item" data-module="gists"><span class="nav-icon">📜</span><span class="nav-label">Gists</span></button>
+          <button class="nav-item" data-module="followers"><span class="nav-icon">👥</span><span class="nav-label">Followers</span></button>
+          <button class="nav-item" data-module="following"><span class="nav-icon">👥</span><span class="nav-label">Following</span></button>
+          <button class="nav-item" data-module="copilot"><span class="nav-icon">🤖</span><span class="nav-label">Copilot Insights</span></button>
+          <button class="nav-item" data-module="sponsors"><span class="nav-icon">❤️</span><span class="nav-label">Sponsors</span></button>
+          <button class="nav-item" data-module="appearance"><span class="nav-icon">🎨</span><span class="nav-label">Appearance</span></button>
+          <button class="nav-item" data-module="accessibility"><span class="nav-icon">♿</span><span class="nav-label">Accessibility</span></button>
+          <button class="nav-item" data-module="featurePreview"><span class="nav-icon">🚀</span><span class="nav-label">Feature Preview</span></button>
+          <button class="nav-item" data-module="settings"><span class="nav-icon">⚙️</span><span class="nav-label">Settings</span></button>
+          <div class="nav-spacer"></div>
+          <button id="refreshBtn" class="nav-btn">Refresh</button>
+        </nav>
+      </aside>
+
+      <section class="main-area">
+        <section class="create-repo-card glass-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">New repository</p>
+              <h2>Create a repository</h2>
+            </div>
+          </div>
+          <form id="createRepoForm" class="create-repo-form">
+            <div class="form-row">
+              <label for="repoName">Repository name</label>
+              <input id="repoName" name="repoName" type="text" placeholder="e.g. awesome-project" required>
+            </div>
+            <div class="form-row">
+              <label for="repoDesc">Description</label>
+              <textarea id="repoDesc" name="repoDesc" rows="3" placeholder="A short description"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="create-btn" type="submit">Create repository</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div id="spinner" class="spinner" aria-hidden="true"></div>
+
+        <div id="result" class="results-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // auto-load user from query param if provided
+    const params = new URLSearchParams(location.search);
+    const qUser = params.get('user');
+    if (qUser) {
+      // Use a timeout to ensure script.js is fully loaded and initialized
+      function autoLoadUser() {
+        const inp = document.getElementById('username');
+        if (inp && typeof getProfile === 'function') {
+          inp.value = qUser;
+          console.log("calling getProfile");
+          // trigger search
+          getProfile();
+        } else {
+          // Retry if elements aren't ready yet
+          setTimeout(autoLoadUser, 50);
+        }
+      }
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', autoLoadUser);
+      } else {
+        // DOM is already loaded
+        autoLoadUser();
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

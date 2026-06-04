@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-shell">
+  <div class="page-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Welcome</p>
+        <h1><strong>GitHub Profile Analyzer</strong></h1>
+      </div>
+      <div class="header-actions">
+        <a class="toggle-btn" href="dashboard.html">Open Dashboard</a>
+        <a class="toggle-btn" href="settings.html">Settings</a>
+      </div>
+    </header>
+
+    <main class="home-grid">
+      <section class="hero-panel glass-card">
+        <div class="hero-copy">
+          <h2>Discover open-source profiles beautifully.</h2>
+          <p>Search GitHub users, view analytics, and export a recruiter-ready PDF portfolio.</p>
+        </div>
+
+        <form id="homeSearch" class="search-panel" autocomplete="off">
+          <label for="homeUsername">GitHub Username</label>
+          <div class="search-input-group">
+            <input id="homeUsername" name="homeUsername" type="text" placeholder="e.g. type username" required>
+            <button class="search-btn" type="submit">Go to Dashboard</button>
+          </div>
+          
+          <p class="hint">Recent searches and trending developers shown below.</p>
+        </form>
+      </section>
+
+    </main>
+    <section class="glass-card project-intro">
+      <h3>Project Introduction</h3>
+      <p>GitHub Profile Analyzer is a powerful developer analytics platform that helps users explore GitHub profiles, analyze reprository performance, track contribution activity , and generate recruiter-ready portfolio reports. Designed to simplify profile evaluation, it provides valuable insights into coding trends, project impact , and open- source contributions.</p>
+    </section>
+
+    <section class="glass-card">
+      <h3>Recent Searches</h3>
+      <div id="recentList" class="repo-grid"></div>
+    </section>
+
+    <section class="glass-card">
+      <h3>Trending Developers</h3>
+      <div id="trendingList" class="repo-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const homeSearch = document.getElementById('homeSearch');
+    const recentList = document.getElementById('recentList');
+    const trendingList = document.getElementById('trendingList');
+
+    function getRecent() {
+      try { return JSON.parse(localStorage.getItem('recentSearches') || '[]'); } catch (e) { return []; }
+    }
+
+    function addRecent(username) {
+      const list = getRecent();
+      const clean = username.trim();
+      if (!clean) return;
+      const without = list.filter(x => x !== clean);
+      without.unshift(clean);
+      localStorage.setItem('recentSearches', JSON.stringify(without.slice(0, 8)));
+    }
+
+    function renderRecent() {
+      const list = getRecent();
+      recentList.innerHTML = list.length ? list.map(u => `<div class="repo-card"><h3><a href="dashboard.html?user=${encodeURIComponent(u)}">${u}</a></h3></div>`).join('') : '<p class="muted">No recent searches yet</p>';
+    }
+
+    async function fetchTrending() {
+      trendingList.innerHTML = '<div class="muted">Loading...</div>';
+      try {
+        const res = await fetch('https://api.github.com/search/users?q=followers:%3E1000&per_page=8&sort=followers');
+        const data = await res.json();
+        if (!data.items) throw new Error('No trending data');
+        trendingList.innerHTML = data.items.map(u => `<div class="repo-card"><h3><a href="https://github.com/${u.login}" target="_blank">${u.login}</a></h3></div>`).join('');
+      } catch (err) {
+        trendingList.innerHTML = '<p class="muted">Unable to fetch trending developers (rate limit)</p>';
+      }
+    }
+
+    homeSearch.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('homeUsername').value.trim();
+      if (!u) return;
+      addRecent(u);
+      location.href = `dashboard.html?user=${encodeURIComponent(u)}`;
+    });
+    renderRecent();
+    fetchTrending();
+  </script>
+</body>
+</html>
